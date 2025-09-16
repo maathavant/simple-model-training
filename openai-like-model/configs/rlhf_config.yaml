@@ -1,0 +1,68 @@
+# RLHF Training Configuration for Neural Language Model
+# Inherits from base model config and adds RLHF-specific settings
+
+# Base Model Settings (inherit from small_model.yaml)
+model_size: small
+vocab_size: 50257
+max_position_embeddings: 1024
+hidden_size: 768
+num_attention_heads: 12
+num_hidden_layers: 12
+
+# SFT (Supervised Fine-tuning) Phase
+sft:
+  batch_size: 8
+  learning_rate: 5e-5
+  num_epochs: 2
+  max_seq_length: 512
+  data_path: "data/sft_data.jsonl"
+  
+# Reward Model Training
+reward_model:
+  learning_rate: 1e-5
+  batch_size: 4
+  num_epochs: 1
+  comparison_data_path: "data/preference_data.jsonl"
+  
+# PPO (Proximal Policy Optimization) Phase
+ppo:
+  learning_rate: 1e-6
+  batch_size: 4
+  ppo_epochs: 4
+  ppo_clip_range: 0.2
+  value_loss_coef: 0.5
+  entropy_coef: 0.01
+  max_grad_norm: 1.0
+  
+# RLHF Data Configuration
+rlhf_data:
+  prompt_dataset: "data/prompts.jsonl"
+  max_prompt_length: 256
+  max_response_length: 256
+  
+# Safety and Alignment
+safety:
+  enable_safety_filter: true
+  toxicity_threshold: 0.8
+  safety_reward_weight: 0.3
+  helpfulness_reward_weight: 0.7
+  
+# Evaluation
+evaluation:
+  eval_every_n_steps: 100
+  eval_prompts_path: "data/eval_prompts.jsonl"
+  human_eval_frequency: 1000  # steps
+  
+# Advanced Settings
+advanced:
+  use_deepspeed: false
+  gradient_checkpointing: true
+  dataloader_num_workers: 4
+  pin_memory: true
+  
+# Logging and Monitoring
+logging:
+  use_wandb: true
+  project_name: "neural-language-model-rlhf"
+  log_every_n_steps: 10
+  save_model_every_n_steps: 500

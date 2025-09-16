@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pkl
+*.json
+*.log
+*.sqlite3
+*.db
+*.env
+*.egg-info/
+*.bak
+*.swp
+*.tmp
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+
+# Model files
+*.h5
+*.pt
+*.ckpt
+
+# Other
+uploads/
+openai-like-model/__pycache__/
+openai-like-model/inference/__pycache__/
