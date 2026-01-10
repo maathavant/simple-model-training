@@ -34,9 +34,9 @@ class ModelConfig:
     vocab_size: int = 50257  # GPT-2 vocabulary size
     max_position_embeddings: int = 1024
     hidden_size: int = 768
-    num_attention_heads: int = 12
-    num_hidden_layers: int = 12
-    intermediate_size: int = 3072
+    num_attention_heads: int = 6
+    num_hidden_layers: int = 6
+    intermediate_size: int = 1536
     hidden_dropout_prob: float = 0.1
     attention_probs_dropout_prob: float = 0.1
     layer_norm_eps: float = 1e-5
